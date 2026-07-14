@@ -1,0 +1,44 @@
+<odoo>
+
+     <record id="library_students_tree_view" model="ir.ui.view">
+        <field name="name">Library Students Tree view</field>
+        <field name="model">library.students</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="library_card"/>
+                <field name="borrow_limit"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="class_id"/>
+                <field name="book_ids"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="library_students_form_view" model="ir.ui.view">
+        <field name="name">Library Students Form view</field>
+        <field name="model">library.students</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group>
+                     <field name="name"/>
+                      <field name="library_card"/>
+                      <field name="borrow_limit"/>
+                      <field name="age"/>
+                      <field name="gender"/>
+                      <field name="class_id"/>
+                      <field name="book_ids"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+    </record>
+     <record id="library_students_action_view" model="ir.actions.act_window">
+        <field name="name">Library Students Action View</field>
+        <field name="res_model">library.students</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

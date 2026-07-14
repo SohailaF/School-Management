@@ -1,0 +1,11 @@
+<odoo>
+    <menuitem id="root_menu" name="School Manager"/>
+    <menuitem id="students_first_level_menu" name="Students Manager" parent="root_menu" action="students_action_view"/>
+    <menuitem id="students_second_level_menu" name="Students" parent="students_first_level_menu" action="students_action_view"/>
+    <menuitem id="teachers_first_level_menu" name="Teachers Manager" parent="root_menu" action="teachers_action_view"/>
+    <menuitem id="class_first_level_menu" name="Classes Manager" parent="root_menu" action="classes_action_view"/>
+    <menuitem id="subjects_first_level_menu" name="Subjects Manager" parent="root_menu" action="subjects_action_view"/>
+    <menuitem id="library_first_level_menu" name="Library" parent="root_menu" action="library_action_view" />
+    <menuitem id="library_books_second_level" name="Library Books" parent="library_first_level_menu" action="library_books_action_view"/>
+    <menuitem id="library_students_second_level" name="Library Students" parent="library_first_level_menu" action="library_students_action_view"/>
+</odoo>

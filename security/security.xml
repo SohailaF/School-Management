@@ -1,0 +1,27 @@
+<odoo>
+    <data>
+        <record id="school_category" model="ir.module.category">
+            <field name="name">School Management</field>
+        </record>
+        <record id="school_manager_group" model="res.groups">
+            <field name="name">School Manager</field>
+            <field name="category_id" ref="school_management_pro.school_category"/>
+
+        </record>
+
+        <record id="school_user_group" model="res.groups">
+            <field name="name">School User</field>
+            <field name="category_id" ref="school_management_pro.school_category"/>
+        </record>
+
+        <!--<record id="school_record_by_manager" model="ir.rule">
+            <field name="name">School.by.user</field>
+            <field name="model_id" ref="school_management_pro.model_students"/>
+            <field name="domain_force">[('create_uid','=','user.id')]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record> -->
+    </data>
+</odoo>

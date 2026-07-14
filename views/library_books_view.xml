@@ -1,0 +1,94 @@
+<odoo>
+
+     <record id="library_books_tree_view" model="ir.ui.view">
+        <field name="name">Library Books Tree view</field>
+        <field name="model">library.books</field>
+        <field name="arch" type="xml">
+            <tree class="header_custom" decoration-danger="(is_late)">
+                <field name="name"/>
+                <field name="isbn"/>
+                <field name="author"/>
+                <field name="is_borrow"/>
+                <field name="student_id"/>
+                <field name="notes"/>
+                <field name="return_date"/>
+                <field name="is_late" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="library_books_form_view" model="ir.ui.view">
+        <field name="name">Library Books Form view</field>
+        <field name="model">library.books</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <div name="button_box" class="oe_button_box">
+                    <button name="open_borrowing_student" type="object" icon="fa-user" string="Open Borrowing Student"/>
+                </div>
+                <widget name="web_ribbon" title="Borrowed" bg_color="text-bg-danger" invisible="is_borrow==False"/>
+                <group>
+                    <field name="name"/>
+                   <field name="isbn"/>
+                   <field name="author"/>
+                   <field name="is_borrow"/>
+                    <field name="return_date"/>
+                    <field name="student_id"/>
+                    <field name="notes"/>
+                    <field name="is_late" />
+
+
+                </group>
+                <notebook>
+                    <page string="Book Information">
+                       <field name="name"/>
+                        <field name="isbn"/>
+                       <field name="author"/>
+                    </page>
+
+                    <page string="Borrowing Information">
+                        <field name="is_borrow"/>
+                       <field name="student_id"/>
+                    </page>
+                    <page string="Notes">
+                        <field name="notes"/>
+                    </page>
+                </notebook>
+            </sheet>
+            <div class="oe_chatter">
+                <field name="message_follower_ids"/>
+                <field name="activity_ids"/>
+                <field name="message_ids"/>
+            </div>
+
+        </form>
+    </field>
+    </record>
+
+     <record id="library_books_action_view" model="ir.actions.act_window">
+        <field name="name">Library Books Action View</field>
+        <field name="res_model">library.books</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="library_set_book_server_action" model="ir.actions.server">
+        <field name="name">Reset Book</field>
+        <field name="model_id" ref="model_library_books"/>
+        <field name="binding_model_id" ref="model_library_books"/>
+        <field name="state">code</field>
+        <field name="code">
+            action=records.set_is_borrow_false()
+        </field>
+
+    </record>
+
+    <record id="check_expected_return_date" model="ir.cron">
+        <field name="name">LibraryBooks: Check return date</field>
+        <field name="model_id" ref="model_library_books"/>
+        <field name="state">code</field>
+        <field name="code">model.check_expected_return_date()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

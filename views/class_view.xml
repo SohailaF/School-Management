@@ -1,0 +1,66 @@
+<odoo>
+
+    <record id="classes_tree_view" model="ir.ui.view">
+        <field name="name">Classes Tree View</field>
+        <field name="model">classes</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="capacity"/>
+                <field name="teacher_id"/>
+                <field name="student_ids"/>
+                <field name="num_of_students"/>
+                <field name="avg_age"/>
+                <field name="num_of_subjects"/>
+                 <field name="available_seats"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="classes_form_view" model="ir.ui.view">
+        <field name="name">Classes Form View</field>
+        <field name="model">classes</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="%(students_action_view)d" type="action" string="Open Students"/>
+                </header>
+                <sheet>
+                    <group>
+                    <field name="name"/>
+                    <field name="capacity"/>
+                    <field name="teacher_id"/>
+
+                     <field name="subject_ids"/>
+                      <field name="num_of_students"/>
+                        <field name="avg_age"/>
+                        <field name="num_of_subjects"/>
+                        <field name="available_seats"/>
+                        <field name="is_full" widget="boolean_toggle"/>
+                    </group>
+                    <field name="student_ids">
+                    <tree editable="bottom">
+                        <field name="name"/>
+                        <field name="age"/>
+                        <field name="gender"/>
+                        <field name="birth_date"/>
+                        <field name="active"/>
+                    </tree>
+                    </field>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+    <record id="classes_action_view" model="ir.actions.act_window">
+        <field name="name">Classes Manager</field>
+        <field name="res_model">classes</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+</odoo>

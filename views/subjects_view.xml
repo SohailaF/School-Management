@@ -1,0 +1,48 @@
+<odoo>
+    <record id="subjects_tree_view" model="ir.ui.view">
+        <field name="name">Subjects Tree View</field>
+        <field name="model">subjects</field>
+        <field name="arch" type="xml">
+            <tree default_order="name">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="credit_hours"/>
+
+
+            </tree>
+        </field>
+
+    </record>
+
+     <record id="subjects_form_view" model="ir.ui.view">
+        <field name="name">Subjects Form View</field>
+        <field name="model">subjects</field>
+        <field name="arch" type="xml">
+           <form>
+               <sheet>
+                   <h1>
+                       <field name="ref"/>
+                   </h1>
+                   <group string="Basic Info">
+                       <field name="name"/>
+                       <field name="code"/>
+                       <field name="credit_hours"/>
+                   </group>
+                   <group string="Teaching Info">
+
+                     <field name="class_ids"/>
+                     <field name="teachers_ids"/>
+                   </group>
+
+
+               </sheet>
+           </form>
+        </field>
+
+    </record>
+    <record id="subjects_action_view" model="ir.actions.act_window">
+        <field name="name">Subjects Action View</field>
+        <field name="res_model">subjects</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,50 @@
+<odoo>
+
+    <record id="students_inherited_tree_view" model="ir.ui.view">
+        <field name="name">Students Inherited Tree View</field>
+        <field name="model">students</field>
+        <field name="type">tree</field>
+        <field name="inherit_id" ref="school_management_pro.students_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="active"/>
+            </xpath>
+            <xpath expr="//field[@name='gender']" position="after">
+                <field name="class_id"/>
+            </xpath>
+            <xpath expr="//field[@name='phone_number']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="students_inherited_form_view" model="ir.ui.view">
+       <field name="name">Students Inherited Form View</field>
+        <field name="model">students</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="school_management_pro.students_form_view"/>
+        <field name="arch" type="xml">
+          <xpath expr="//field[@name='email']" position="attributes">
+             <attribute name="required">1</attribute>
+         </xpath>
+          <xpath expr="//field[@name='birth_date']" position="attributes">
+             <attribute name="invisible">active != True</attribute>
+         </xpath>
+         <xpath expr="//sheet" position="inside">
+             <group string="School Information">
+                 <field name="class_id"/>
+                 <field name="age"/>
+             </group>
+         </xpath>
+
+        </field>
+    </record>
+
+
+    <record id="student_inherited_action_view" model="ir.actions.act_window">
+        <field name="name">Students Excellent Action</field>
+        <field name="res_model">students</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

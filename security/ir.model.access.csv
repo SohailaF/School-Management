@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_students,access_students,model_students,,1,1,1,1
+access_teachers,access_teachers,model_teachers,,1,1,1,1
+access_classes,access_classes,model_classes,,1,1,1,1
+access_subjects,access_subjects,model_subjects,,1,1,1,1
+access_library,access_library,model_library,,1,1,1,1
+access_library_books,access_library_books,model_library_books,,1,1,1,1
+access_library_students,access_library_students,model_library_students,,1,1,1,1
+access_student_transfer,access_student_transfer,model_student_transfer,,1,1,1,1
+
+

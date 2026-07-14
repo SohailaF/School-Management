@@ -1,0 +1,39 @@
+<odoo>
+
+    <record id="library_tree_view" model="ir.ui.view">
+        <field name="name">Library Tree view</field>
+        <field name="model">library</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="librarian"/>
+                <field name="capacity"/>
+                <field name="open"/>
+                <field name="close"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="library_form_view" model="ir.ui.view">
+        <field name="name">Library Form view</field>
+        <field name="model">library</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="librarian"/>
+                        <field name="capacity"/>
+                        <field name="open"/>
+                        <field name="close"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="library_action_view" model="ir.actions.act_window">
+        <field name="name">Library Action View</field>
+        <field name="res_model">library</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

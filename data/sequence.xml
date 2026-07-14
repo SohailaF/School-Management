@@ -1,0 +1,18 @@
+<odoo>
+    <data>
+        <record id="teacher_sequence" model="ir.sequence">
+            <field name="name">Teachers Seq.</field>
+            <field name="code">teachers_seq</field>
+            <field name="prefix">TCH</field>
+            <field name="padding">4</field>
+
+        </record>
+
+        <record id="subjects_sequence" model="ir.sequence">
+            <field name="name">Subjects Seq.</field>
+            <field name="code">subjects_seq</field>
+            <field name="prefix">SUB</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>

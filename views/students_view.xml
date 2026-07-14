@@ -1,0 +1,94 @@
+<odoo>
+    <record id="students_tree_view" model="ir.ui.view">
+        <field name="name">Students manager tree view</field>
+        <field name="model">students</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="birth_date"/>
+                <field name="address"/>
+                <field name="phone_number"/>
+                <field name="email"/>
+                <field name="class_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="students_form_view" model="ir.ui.view">
+        <field name="name">Students manager form view</field>
+        <field name="model">students</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="do_activate_action" type="object" string="Activate" invisible="active" />
+                    <button name="do_inactivate_action" type="object" string="Deactivate" invisible="not active"/>
+                    <button name="test_crud" type="object" string="Do"/>
+                    <button name="get_students" type="object" string="Test call GET Students"/>
+                </header>
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_open_related_class" type="object" icon="fa-user" string="View Current Class" invisble="not class_id"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archive" bg_color="text-bg-danger" invisible="active"/>
+
+                    <group string="Personal Info">
+                         <field name="name"/>
+                        <field name="age"/>
+                        <field name="gender"/>
+                        <field name="birth_date"/>
+                        <field name="address"/>
+                    </group>
+                </sheet>
+                <sheet>
+                    <group string="Contact Info">
+                               <field name="phone_number"/>
+                               <field name="email"/>
+                    </group>
+                        <field name="class_id"/>
+                        <field name="active"/>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="students_search_view" model="ir.ui.view">
+        <field name="name">Students Search View</field>
+        <field name="model">students</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="gender"/>
+                <field name="birth_date"/>
+                <filter string="Female" name="female" domain="[('gender','=','female')]"/>
+                <filter string="Male" name="male" domain="[('gender','=','male')]"/>
+                <filter string="Active" name="active" domain="[('active','=',True)]"/>
+                <filter string="In Active" name="inactive" domain="[('active','=',False)]"/>
+                <group expand="1" string="Group By">
+                    <filter string='Class' name="class_id" context="{'group_by':'class_id'}"/>
+                    <filter string="Gender" name="gender" context="{'group_by':'gender'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="students_action_view" model="ir.actions.act_window">
+        <field name="name">Students Manager</field>
+        <field name="res_model">students</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="students_search_view"/>
+
+    </record>
+
+    <record id="student_transfer_server_action" model="ir.actions.server">
+        <field name="name">Student Transfer</field>
+        <field name="model_id" ref="model_students"/>
+        <field name="binding_model_id" ref="model_students"/>
+        <field name="state">code</field>
+        <field name="code">
+            action=records.open_transfer_student_wizard()
+        </field>
+    </record>
+</odoo>
